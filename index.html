@@ -105,12 +105,11 @@
       position: relative;
       display: flex;
       align-items: center;
-      overflow: hidden;
     }
 
     .hero-copy {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       max-width: 650px;
     }
 
@@ -183,31 +182,36 @@
       border-bottom: 2px solid var(--gold);
       padding-bottom: 8px;
     }
-
-    .hero-decoration {
+    /* Hero artwork: back ribbons, portrait, then front ribbon. */
+    .hero-visual {
       position: absolute;
-      right: -19%;
-      top: -35px;
-      width: 72%;
-      height: auto;
-      opacity: .9;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-   
-    .hero-photo {
-      position: absolute;
-      z-index: 1;
-      right: -2%;
+      top: 0;
       bottom: 0;
-      width: 30%;
-      height: 78%;
-      display: block;
-      object-fit: cover;
-      object-position: center 30%;
-      border: 1px solid #4b4439;
+      left: 8%;
+      right: -8%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
     }
+
+    .hero-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .ribbons-back { z-index: 1; }
+    .hero-person { z-index: 2; }
+    .ribbon-front { z-index: 3; }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+    }
+
 
 
     section { padding: 72px 6%; }
@@ -488,14 +492,17 @@
     }
 
     @media (max-width: 800px) {
+      .hero-visual {
+        left: 10%;
+        right: -10%;
+      }
       nav { padding: 16px 5%; }
       .nav-links { gap: 13px; font-size: 10px; }
       .hero {
       padding: 60px 6% 55px;
       min-height: 420px;
     }
-      .hero-photo { opacity: .2; width: 38%; right: -5%; }
-      .hero-decoration { width: 72%; right: -18%; }
+      .hero-photo { opacity: .2; width: 42%; right: 0; }
       .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .services-grid { grid-template-columns: 1fr; }
       .service, .service:first-child {
@@ -538,16 +545,19 @@
     display: none;
   }
       .hero { padding-top: 60px; min-height: 0; }
-      .hero-photo { display: none; }
+      .hero-visual {
+        top: auto;
+        left: auto;
+        right: -8%;
+        bottom: 0;
+        width: 78%;
+        height: 52%;
+        opacity: .55;
+      }
+      .hero-person { display: none; }
       h1 { letter-spacing: -1.5px; }
       .eyebrow { letter-spacing: 3px; }
-      .hero-decoration {
-        opacity: .32;
-        width: 62%;
-        right: -9%;
-        top: auto;
-        bottom: 0;
-      }
+      .hero-visual { opacity: .55; }
       .skills { line-height: 2; }
       section { padding: 55px 6%; }
       .section-heading { gap: 12px; }
@@ -626,16 +636,11 @@
       </nav>
 
       <div class="hero">
-        
-   <img
-  class="hero-decoration"
-  src="ribbon-hero-final.png"
-  alt=""
-  aria-hidden="true"
-/>
-
-
-        <img class="hero-photo" src="image.png" alt="Oleksii Kanievskyi">
+        <div class="hero-visual" aria-hidden="true">
+          <img class="ribbons-back" src="ribbons-back.png" alt="">
+          <img class="hero-person" src="my-photo.png" alt="">
+          <img class="ribbon-front" src="ribbon-front.png" alt="">
+        </div>
 
         <div class="hero-copy">
           <div class="eyebrow">Independent Video Editor</div>
