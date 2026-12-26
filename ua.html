@@ -1,0 +1,885 @@
+
+    <!DOCTYPE html>
+    <html lang="uk">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111110">
+    <meta name="description" content="Олексій Канєвський — відеорежисер, Motion Designer та фахівець із постпродакшну.">
+    <title>Олексій Канєвський — Відеорежисура та Motion Design</title>
+
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --dark: #111110;
+      --cream: #f3f0ea;
+      --pink: #d41468;
+      --gold: #c49a59;
+      --muted: #aaa69f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', Arial, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font: inherit; }
+
+    header {
+      background: var(--dark);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid #37332e;
+    }
+
+    nav {
+      min-height: 76px;
+      max-width: 1440px;
+      margin: auto;
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid #292725;
+      position: relative;
+      z-index: 3;
+      background: var(--dark);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--pink); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.5vw, 34px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--pink); }
+
+    .language { color: var(--muted); white-space: nowrap; }
+    .language a { color: inherit; }
+    .language a:hover { color: var(--pink); }
+    .language strong { color: var(--pink); }
+
+    .hero {
+      max-width: 1440px;
+      min-height: 450px;
+      margin: auto;
+      padding: 65px 6% 60px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.4vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      font-weight: 800;
+      margin: 0 0 28px;
+    }
+
+    h1 span { color: var(--pink); }
+
+    .identity {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .skills {
+      color: #dedbd6;
+      font-size: 12px;
+      letter-spacing: 1px;
+      line-height: 1.9;
+      text-transform: uppercase;
+    }
+
+    .skills span { color: var(--pink); padding: 0 9px; }
+
+    .hero-buttons {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--pink);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .button:hover { background: #ad0d52; }
+
+    .text-link {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 8px;
+    }
+
+    .hero-decoration {
+  position: absolute;
+  right: -9%;
+  top: -35px;
+  width: 68%;
+  height: auto;
+  opacity: .9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+   
+    .hero-photo {
+      position: absolute;
+      z-index: 1;
+      right: 7%;
+      bottom: 0;
+      width: 30%;
+      height: 78%;
+      display: block;
+      object-fit: cover;
+      object-position: center 30%;
+      border: 1px solid #4b4439;
+    }
+
+
+    section { padding: 72px 6%; }
+
+    .section-inner {
+      max-width: 1320px;
+      margin: auto;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .section-number {
+      color: var(--pink);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .section-line {
+      height: 1px;
+      width: 45px;
+      background: var(--dark);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3vw, 40px);
+      letter-spacing: -1.5px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .showreel-section {
+      padding-top: 65px;
+      padding-bottom: 55px;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #171614;
+      border: 1px solid #5d5141;
+      box-shadow: 0 18px 45px #0002;
+    }
+
+    .video-frame img,
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .play-button {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 76px;
+      height: 76px;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: #1119;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .play-button:hover { background: var(--pink); }
+
+    .video-frame iframe,
+    .work-thumb iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .work-card { min-width: 0; }
+
+    .work-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #242321;
+      overflow: hidden;
+    }
+
+    .work-thumb button {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      text-shadow: 0 2px 8px black;
+    }
+
+    .work-info { padding: 15px 2px 22px; }
+
+    .work-info h3 { font-size: 18px; margin: 0 0 5px; }
+
+    .work-info p { font-size: 13px; color: #6d6963; margin: 0; }
+
+        .dark-section .work-info p {
+  color: #bbb6ae;
+}
+
+    .work-info::after {
+      content: "";
+      display: block;
+      width: 65px;
+      height: 3px;
+      margin-top: 14px;
+      background: var(--pink);
+    }
+
+    .services-section {
+      border-top: 1px solid #d1cbc1;
+      border-bottom: 1px solid #d1cbc1;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service {
+      padding: 15px 30px;
+      border-right: 1px solid #c9c1b6;
+    }
+
+    .service:first-child { padding-left: 0; }
+    .service:last-child { border: 0; }
+
+    .service-icon {
+      color: var(--gold);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .service h3 { font-size: 20px; margin: 0 0 12px; }
+
+    .service p {
+      color: #66615b;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 290px;
+      margin: 0;
+    }
+
+    .dark-section {
+      background: var(--dark);
+      color: white;
+      border-top: 1px solid #34302b;
+      border-bottom: 1px solid #34302b;
+    }
+
+    .dark-section .section-line { background: var(--gold); }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .step-number {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 9px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    .process-step h3 { font-size: 18px; margin: 0 0 10px; }
+
+    .process-step p {
+      color: #bbb6ae;
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 190px;
+      margin: 0;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .principle {
+      padding-right: 22px;
+      border-right: 1px solid #ccc4b9;
+    }
+
+    .principle:last-child {
+      border: 0;
+    }
+
+    .principle h3 {
+      font-size: 17px;
+      margin: 0 0 10px;
+    }
+
+    .principle p {
+      color: #69645d;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .contact-title {
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .contact-title span { color: var(--pink); }
+
+    .contact-details {
+      border-left: 1px solid #61584b;
+      padding-left: 45px;
+    }
+
+    .contact-details a {
+      display: block;
+      margin: 14px 0;
+      font-size: 15px;
+    }
+
+    .contact-details a:hover { color: var(--pink); }
+
+    .messengers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .messengers a { color: #e5dcd0; font-size: 13px; }
+
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 20px 6%;
+      text-align: center;
+      font-size: 11px;
+      border-top: 1px solid #39332b;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 800px) {
+      nav { padding: 16px 5%; }
+      .nav-links { gap: 13px; font-size: 10px; }
+      .hero {
+      padding: 60px 6% 55px;
+      min-height: 420px;
+    }
+      .hero-photo { opacity: .2; width: 42%; right: 0; }
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .services-grid { grid-template-columns: 1fr; }
+      .service, .service:first-child {
+        padding: 22px 0;
+        border-right: 0;
+        border-bottom: 1px solid #ccc4b9;
+      }
+      .service:last-child { border-bottom: 0; }
+      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principle { padding: 12px; }
+      .contact-grid { gap: 25px; }
+    }
+
+    @media (max-width: 520px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 6%;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 9px;
+  }
+
+  .nav-links a[href="#work"] {
+    display: none;
+  }
+      .hero { padding-top: 60px; min-height: 0; }
+      .hero-photo { display: none; }
+      h1 { letter-spacing: -1.5px; }
+      .eyebrow { letter-spacing: 3px; }
+      .hero-decoration { opacity: .45; width: 75%; }
+      .skills { line-height: 2; }
+      section { padding: 55px 6%; }
+      .section-heading { gap: 12px; }
+      .work-grid { grid-template-columns: 1fr; gap: 5px; }
+      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-details {
+        border-left: 0;
+        border-top: 1px solid #61584b;
+        padding: 25px 0 0;
+      }
+      .play-button { width: 58px; height: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    /* Mobile horizontal scrolling sections */
+@media (max-width: 520px) {
+
+  .services-grid,
+  .process-grid,
+  .principles-grid {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+
+  .services-grid > .service {
+    flex: 0 0 82%;
+    min-width: 0;
+    padding: 18px 18px 18px 0;
+    border-right: 1px solid #ccc4b9;
+    border-bottom: 0;
+    scroll-snap-align: start;
+  }
+
+  .process-grid > .process-step {
+    flex: 0 0 78%;
+    min-width: 0;
+    padding: 8px 18px 8px 0;
+    border-right: 1px solid #34302b;
+    scroll-snap-align: start;
+  }
+
+  .principles-grid > .principle {
+    flex: 0 0 78%;
+    min-width: 0;
+    padding: 12px 18px 12px 0;
+    border-right: 1px solid #ccc4b9;
+    scroll-snap-align: start;
+  }
+
+}
+    </style>
+    </head>
+
+    <body>
+
+    <header id="top">
+      <nav aria-label="Головна навігація">
+        <a class="logo" href="#top">OLEKSII KANIEVSKYI <span>/</span></a>
+        <div class="nav-links">
+          <a href="#work">Роботи</a>
+          <a href="#services">Послуги</a>
+          <a href="#process">Процес</a>
+          <a href="#contact">Контакти</a>
+          <span class="language"><a href="index.html">EN</a> / <a href="ua.html"><strong>UA</strong></a></span>
+        </div>
+      </nav>
+
+      <div class="hero">
+        
+   <img
+  class="hero-decoration"
+  src="ribbon-hero-final.png"
+  alt=""
+  aria-hidden="true"
+/>
+
+
+        <img class="hero-photo" src="image.png" alt="Oleksii Kanievskyi">
+
+        <div class="hero-copy">
+          <div class="eyebrow">Відеорежисер / Motion Designer</div>
+          <h1>Перетворюю відео на <span>історії, які хочеться дивитися.</span></h1>
+          <div class="identity">OLEKSII KANIEVSKYI</div>
+          <div class="skills">
+            Відеорежисура <span>/</span> Motion Design <span>/</span> Постпродакшн
+          </div>
+          <div class="hero-buttons">
+            <a href="#showreel" class="button">▶ &nbsp; Дивитися шоуріл</a>
+            <a href="#work" class="text-link">Переглянути роботи ↓</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="showreel-section" id="showreel">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-number">00</span>
+          <span class="section-line"></span>
+          <h2>Шоуріл</h2>
+        </div>
+
+        <div class="video-frame" data-video="w-TDm3ihz_k">
+          <img
+            src="https://img.youtube.com/vi/w-TDm3ihz_k/maxresdefault.jpg"
+            alt="Прев’ю шоурілу"
+            onerror="this.onerror=null;this.src='https://img.youtube.com/vi/w-TDm3ihz_k/hqdefault.jpg';"
+          >
+          <button class="play-button" type="button" aria-label="Відтворити шоуріл">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="dark-section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <span class="section-line"></span>
+          <h2>Вибрані роботи</h2>
+        </div>
+
+        <div class="work-grid">
+
+          <article class="work-card">
+            <div class="work-thumb" data-video="d2SzBLNoMuo">
+              <img src="https://img.youtube.com/vi/d2SzBLNoMuo/hqdefault.jpg"
+                   alt="Проєкт: дискусія та подкаст">
+              <button type="button" aria-label="Відтворити дискусію та подкаст">▶</button>
+            </div>
+            <div class="work-info">
+              <h3>Дискусія та подкаст</h3>
+              <p>Монтаж · Анімовані титри</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb" data-video="mdr7CL6siYc">
+              <img src="https://img.youtube.com/vi/mdr7CL6siYc/hqdefault.jpg"
+                   alt="Проєкт короткого відео">
+              <button type="button" aria-label="Відтворити коротке відео">▶</button>
+            </div>
+            <div class="work-info">
+              <h3>Короткі відео</h3>
+              <p>Анімація</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb" data-video="SgdUoIn-yh8">
+              <img src="https://img.youtube.com/vi/SgdUoIn-yh8/hqdefault.jpg"
+                   alt="Кінопроєкт">
+              <button type="button" aria-label="Відтворити фільм">▶</button>
+            </div>
+            <div class="work-info">
+              <h3>Кіно</h3>
+              <p>Режисура монтажу</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-thumb" data-video="6QPtnenWSyY">
+              <img src="https://img.youtube.com/vi/6QPtnenWSyY/hqdefault.jpg"
+                   alt="Відео з події">
+              <button type="button" aria-label="Відтворити відео з події">▶</button>
+            </div>
+            <div class="work-info">
+              <h3>Відео події</h3>
+              <p>Editing</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+      <div class="work-thumb" data-video="AsU_ItxarcM">
+        <img src="https://img.youtube.com/vi/AsU_ItxarcM/hqdefault.jpg"
+             alt="Промовідео події">
+        <button type="button" aria-label="Відтворити промовідео події">▶</button>
+      </div>
+      <div class="work-info">
+        <h3>Промовідео події</h3>
+        <p>Монтаж</p>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <div class="work-thumb" data-video="DqlqvvC0cfk">
+        <img src="https://img.youtube.com/vi/DqlqvvC0cfk/hqdefault.jpg"
+             alt="Відеоогляд події">
+        <button type="button" aria-label="Відтворити відеоогляд події">▶</button>
+      </div>
+      <div class="work-info">
+        <h3>Відеоогляд події</h3>
+        <p>Монтаж · Зйомка</p>
+      </div>
+    </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <span class="section-line"></span>
+          <h2>Послуги</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">✂</div>
+            <h3>Відеомонтаж</h3>
+            <p>Робота з історією та драматургією, структурою, темпом і ритмом. Від коротких роликів до повнометражних фільмів.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">◇</div>
+            <h3>Motion Design та анімація</h3>
+            <p>Анімовані титри, типографіка, графічні елементи та візуальні послідовності.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">☷</div>
+            <h3>Постпродакшн</h3>
+            <p>Повний цикл постпродакшну: монтаж, графіка та фінальна обробка — в єдиному цілісному результаті.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="process">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <span class="section-line"></span>
+          <h2>Як я працюю</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="step-number">01</span>
+            <h3>Бриф</h3>
+            <p>Мета, аудиторія, завдання та формат.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="step-number">02</span>
+            <h3>Креативний напрям</h3>
+            <p>Підхід, структура та ключові ідеї.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="step-number">03</span>
+            <h3>Виробництво</h3>
+            <p>Монтаж, графіка та постпродакшн.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="step-number">04</span>
+            <h3>Узгодження</h3>
+            <p>Зворотний зв’язок і доопрацювання.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="step-number">05</span>
+            <h3>Фінальна передача</h3>
+            <p>Готові файли в потрібних форматах.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="section-number">04</span>
+          <span class="section-line"></span>
+          <h2>Принципи роботи</h2>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle">
+            <h3>Чіткий обсяг робіт</h3>
+            <p>Узгоджені цілі та результат.</p>
+          </article>
+
+          <article class="principle">
+            <h3>Реалістичні терміни</h3>
+            <p>Графік, що відповідає завданням проєкту.</p>
+          </article>
+
+          <article class="principle">
+            <h3>Структурований фідбек</h3>
+            <p>Визначені етапи узгодження та оперативні доопрацювання.</p>
+          </article>
+
+          <article class="principle">
+            <h3>Відкрита комунікація</h3>
+            <p>Пряме й прозоре спілкування, щоб усі були на одній хвилі.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="contact">
+      <div class="section-inner contact-grid">
+        <h2 class="contact-title">
+          Маєте проєкт на думці?<br>
+          <span>Обговорімо ваш проєкт?</span>
+        </h2>
+
+        <div class="contact-details">
+          <p style="color:#aaa; margin:0 0 22px;">Працюю з України · Відкритий до міжнародних проєктів</p>
+          <a href="mailto:a.kanievskyi@gmail.com">a.kanievskyi@gmail.com</a>
+          <a href="tel:+380676646530">+380 67 664 65 30</a>
+          <div class="messengers">
+            <a href="https://wa.me/380676646530" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://t.me/+380676646530" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="viber://chat?number=%2B380676646530">Viber</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © Олексій Канєвський · Відеорежисура · Motion Design · Постпродакшн
+    </footer>
+
+    <script>
+    document.querySelectorAll('[data-video]').forEach(function(frame) {
+      frame.addEventListener('click', function() {
+        if (frame.querySelector('iframe')) return;
+
+        const id = frame.getAttribute('data-video');
+        const iframe = document.createElement('iframe');
+
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(id) +
+          '?autoplay=1&playsinline=1&rel=0';
+
+        iframe.title = 'Video player';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+
+        frame.replaceChildren(iframe);
+      });
+    });
+    </script>
+
+    </body>
+    </html>
+
+
+
