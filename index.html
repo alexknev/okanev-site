@@ -179,6 +179,7 @@ h1 span { color: var(--pink); }
 
 .hero-decoration svg { width: 100%; height: 100%; }
 
+
 .hero-photo {
   position: absolute;
   z-index: 1;
@@ -186,17 +187,12 @@ h1 span { color: var(--pink); }
   bottom: 0;
   width: 30%;
   height: 78%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #aaa;
-  background: linear-gradient(145deg, #272522, #111110);
+  display: block;
+  object-fit: cover;
+  object-position: center 30%;
   border: 1px solid #4b4439;
-  font-size: 12px;
-  text-align: center;
-  letter-spacing: 2px;
-  text-transform: uppercase;
 }
+
 
 section { padding: 72px 6%; }
 
@@ -647,7 +643,7 @@ a:focus-visible {
 </div>
 
 
-    <div class="hero-photo">Portrait will be added here</div>
+    <img class="hero-photo" src="image.png" alt="Oleksii Kanievskyi">
 
     <div class="hero-copy">
       <div class="eyebrow">Independent Video Editor</div>
