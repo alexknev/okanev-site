@@ -530,6 +530,48 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+    /* Mobile horizontal scrolling sections */
+@media (max-width: 520px) {
+
+  .services-grid,
+  .process-grid,
+  .principles-grid {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+
+  .services-grid > .service {
+    flex: 0 0 82%;
+    min-width: 0;
+    padding: 18px 18px 18px 0;
+    border-right: 1px solid #ccc4b9;
+    border-bottom: 0;
+    scroll-snap-align: start;
+  }
+
+  .process-grid > .process-step {
+    flex: 0 0 78%;
+    min-width: 0;
+    padding: 8px 18px 8px 0;
+    border-right: 1px solid #34302b;
+    scroll-snap-align: start;
+  }
+
+  .principles-grid > .principle {
+    flex: 0 0 78%;
+    min-width: 0;
+    padding: 12px 18px 12px 0;
+    border-right: 1px solid #ccc4b9;
+    scroll-snap-align: start;
+  }
+
+}
     </style>
     </head>
 
