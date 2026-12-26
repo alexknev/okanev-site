@@ -132,6 +132,22 @@
 
     h1 span { color: var(--pink); }
 
+    /* Desktop hero: three deliberate headline lines and a shorter header. */
+    @media (min-width: 801px) {
+      .hero {
+        min-height: 0;
+        padding-top: 45px;
+        padding-bottom: 45px;
+      }
+      .hero-copy { max-width: 1000px; }
+      .desktop-break { display: block; }
+    }
+
+    /* Keep the existing tablet and mobile headline flow unchanged. */
+    @media (max-width: 800px) {
+      .desktop-break { display: none; }
+    }
+
     .identity {
       font-size: 18px;
       font-weight: 800;
@@ -631,7 +647,7 @@
 
         <div class="hero-copy">
           <div class="eyebrow">Відеорежисер / Motion Designer</div>
-          <h1>Перетворюю відео на <span>історії, які хочеться дивитися.</span></h1>
+          <h1>Перетворюю<br class="desktop-break">Відео на <span>історії, які<br class="desktop-break">хочеться дивитися.</span></h1>
           <div class="identity">Олексій Канєвський</div>
           <div class="skills">
             Відеорежисура <span>/</span> Motion Design <span>/</span> Постпродакшн
