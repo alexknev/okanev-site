@@ -54,7 +54,6 @@
       border-bottom: 1px solid #292725;
       position: relative;
       z-index: 3;
-      background: var(--dark);
     }
 
     .logo {
@@ -69,32 +68,17 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(20px, 3vw, 42px);
-      font-size: 13px;
-      font-weight: 750;
-      letter-spacing: 1.15px;
+      gap: clamp(12px, 2.5vw, 34px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
     .nav-links a:hover,
     .nav-links a:focus-visible { color: var(--pink); }
 
-    .language {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #f4eee7;
-      white-space: nowrap;
-      font-size: 14px;
-      font-weight: 850;
-      letter-spacing: 1.1px;
-      padding: 9px 13px;
-      border: 1px solid rgba(213, 170, 104, .9);
-      border-radius: 4px;
-      background: rgba(213, 170, 104, .13);
-    }
-    .language a { color: inherit; text-decoration: none; }
-    .language a:hover { color: var(--pink); }
+    .language { color: var(--muted); white-space: nowrap; }
     .language strong { color: var(--pink); }
 
     .hero {
@@ -185,16 +169,18 @@
 
     .hero-decoration {
   position: absolute;
-  right: -9%;
-  top: -35px;
-  width: 68%;
+  right: -4%;
+  top: -80px;
+  width: 56%;
   height: auto;
   opacity: .9;
   pointer-events: none;
   z-index: 0;
 }
 
-   
+    .hero-decoration { object-fit: contain; object-position: center; }
+
+
     .hero-photo {
       position: absolute;
       z-index: 1;
@@ -509,32 +495,19 @@
     }
 
     @media (max-width: 520px) {
-  nav {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 6%;
-  }
-
-  .nav-links {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px 18px;
-    font-size: 11.5px;
-    letter-spacing: .9px;
-  }
-
-  .language {
-    font-size: 13px;
-    padding: 8px 12px;
-    border-color: rgba(213, 170, 104, 1);
-    background: rgba(213, 170, 104, .18);
-  }
-
-  .nav-links a[href="#work"] {
-    display: none;
-  }
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 6%;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 9px;
+      }
       .hero { padding-top: 60px; min-height: 0; }
       .hero-photo { display: none; }
       h1 { letter-spacing: -1.5px; }
@@ -558,48 +531,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
-    /* Mobile horizontal scrolling sections */
-@media (max-width: 520px) {
-
-  .services-grid,
-  .process-grid,
-  .principles-grid {
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gold) transparent;
-  }
-
-  .services-grid > .service {
-    flex: 0 0 82%;
-    min-width: 0;
-    padding: 18px 18px 18px 0;
-    border-right: 1px solid #ccc4b9;
-    border-bottom: 0;
-    scroll-snap-align: start;
-  }
-
-  .process-grid > .process-step {
-    flex: 0 0 78%;
-    min-width: 0;
-    padding: 8px 18px 8px 0;
-    border-right: 1px solid #34302b;
-    scroll-snap-align: start;
-  }
-
-  .principles-grid > .principle {
-    flex: 0 0 78%;
-    min-width: 0;
-    padding: 12px 18px 12px 0;
-    border-right: 1px solid #ccc4b9;
-    scroll-snap-align: start;
-  }
-
-}
     </style>
     </head>
 
@@ -613,7 +544,7 @@
           <a href="#services">Services</a>
           <a href="#process">Process</a>
           <a href="#contact">Contact</a>
-          <span class="language"><a href="index.html"><strong>EN</strong></a> / <a href="ua.html">UA</a></span>
+          <span class="language"><strong>EN</strong> / UA</span>
         </div>
       </nav>
 
@@ -621,7 +552,7 @@
         
    <img
   class="hero-decoration"
-  src="ribbon-hero-final.png"
+  src="ribbon-hero-final.webp"
   alt=""
   aria-hidden="true"
 />
